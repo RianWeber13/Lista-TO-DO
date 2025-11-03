@@ -1,19 +1,15 @@
-# Versão completa e limpa do docker-compose.yml
-
+# Versão do docker-compose.yml com backend Java
 services:
-  # Serviço para o backend Laravel/PHP
+  # SERVIÇO ATUALIZADO PARA O BACKEND JAVA
   app:
     build:
-      context: ./backend
+      context: ./backend  # Aponta para a pasta com o novo Dockerfile
       dockerfile: Dockerfile
-    container_name: todo_app_laravel
-    volumes:
-      - ./backend:/var/www/html
+    container_name: todo_app_java_spring
     ports:
       - "8000:8000"
     environment:
-      - CACHE_DRIVER=file
-      - DB_CONNECTION=pgsql
+      # O Spring Boot lerá estas variáveis
       - DB_HOST=db
       - DB_PORT=5432
       - DB_DATABASE=todo_db
@@ -24,7 +20,7 @@ services:
     networks:
       - todo-network
 
-  # Serviço para o banco de dados PostgreSQL
+  # SERVIÇO DO BANCO DE DADOS (SEM MUDANÇAS)
   db:
     image: postgres:13
     container_name: todo_db_postgres
@@ -40,7 +36,7 @@ services:
     networks:
       - todo-network
 
-  # Serviço para o frontend Web React
+  # SERVIÇO DO FRONTEND (SEM MUDANÇAS)
   frontend-web:
     build:
       context: ./web
