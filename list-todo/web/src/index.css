@@ -1,0 +1,274 @@
+/* Importando uma fonte mais moderna do Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+
+/* Definindo variáveis de cores para facilitar a customização */
+:root {
+  --primary-bg: #f4f7fc;
+  --container-bg: #ffffff;
+  --primary-text: #2c3e50;
+  --secondary-text: #5a6a7a;
+  --accent-color: #4a69ff;
+  --tile-bg: #eff2ff;
+  --tile-border: #d9e2ff;
+  --shadow-color: rgba(74, 105, 255, 0.1);
+  --holiday-bg: #ffebee;
+  --holiday-border: #ffcdd2;
+  --holiday-text: #c62828;
+}
+
+/* --- ESTILOS GERAIS --- */
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--primary-bg);
+  color: var(--primary-text);
+  margin: 0;
+}
+
+h2, h3 {
+  text-align: center;
+  color: var(--primary-text);
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+}
+
+.app-container {
+  width: 90%;
+  max-width: 1600px;
+  height: 90vh; /* <<< MUDANÇA: Altura de 90% da tela, em vez de min-height */
+  margin: auto; /* Centraliza verticalmente e horizontalmente */
+  background-color: var(--container-bg);
+  padding: 2rem 3rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px var(--shadow-color);
+  box-sizing: border-box;
+  display: flex; /* <<< ADICIONADO: Ativa o Flexbox */
+  flex-direction: column; /* <<< ADICIONADO: Organiza os filhos em coluna */
+}
+/* Nova regra para fazer os containers internos ocuparem o espaço vertical */
+.month-view-container, .week-view-container, .day-selector-container {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1; /* A mágica está aqui: faz o container crescer */
+  height: 100%; /* Garante que ele use a altura disponível */
+}
+.back-button {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--accent-color);
+  cursor: pointer;
+  margin-bottom: 2rem;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+}
+
+.back-button:hover {
+  background-color: var(--tile-bg);
+}
+
+/* --- SELETOR DE MÊS (MonthSelector) --- */
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.month-tile {
+  background-color: var(--tile-bg);
+  border: 1px solid var(--tile-border);
+  border-radius: 8px;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--accent-color);
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  width: 100%;
+}
+
+.month-tile:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px var(--shadow-color);
+  border-color: var(--accent-color);
+}
+
+.tasks-notice {
+  text-align: center;
+  font-size: 1.1rem;
+  padding: 1rem;
+  background-color: var(--tile-bg);
+  border-radius: 8px;
+  border: 1px solid var(--tile-border);
+}
+
+/* --- CALENDÁRIO (DaySelector) --- */
+.weekday-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--secondary-text);
+  text-align: center;
+}
+
+.day-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+  align-items: stretch;
+  flex-grow: 1;
+}
+
+.day-tile {
+  background-color: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  font-weight: normal; /* Sobrescreve o default de button */
+  text-align: left; /* Sobrescreve o default de button */
+  color: var(--primary-text); /* Sobrescreve o default de button */
+}
+
+.day-tile:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px var(--shadow-color);
+  border-color: var(--accent-color);
+}
+
+.day-tile.selected {
+  flex-grow: 3;
+  min-height: 300px;
+  border-color: var(--accent-color);
+  border-width: 2px;
+}
+
+.day-number {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.empty-tile {
+  background-color: var(--primary-bg);
+  border: 1px solid #eef0f4;
+  border-radius: 8px;
+ 
+}
+
+.holiday-tile {
+  background-color: var(--holiday-bg);
+  border-color: var(--holiday-border);
+}
+
+.holiday-name {
+  font-size: 0.75rem;
+  color: var(--holiday-text);
+  font-weight: 600;
+  margin-top: 0.5rem;
+  white-space: normal;
+  word-wrap: break-word;
+}
+
+.tasks-indicator {
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-color);
+  border-radius: 50%;
+  margin-top: 0.5rem;
+}
+
+
+/* --- LISTA DE TAREFAS (TaskList) --- */
+.task-list-wrapper {
+  margin-top: 1rem;
+  width: 100%;
+}
+
+.add-task-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.add-task-input {
+  flex-grow: 1;
+  border: 1px solid var(--tile-border);
+  border-radius: 6px;
+  padding: 0.75rem;
+  font-size: 1rem;
+  font-family: 'Poppins', sans-serif;
+}
+
+.add-task-button {
+  border: none;
+  background-color: var(--accent-color);
+  color: white;
+  font-size: 1.5rem;
+  font-weight: bold;
+  border-radius: 6px;
+  width: 45px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.add-task-button:hover {
+  background-color: #3a59e0;
+}
+
+.tasks-list {
+  list-style-type: none;
+  padding: 0;
+  margin-top: 1rem;
+  background-image: linear-gradient(#e0eaff 1px, transparent 1px);
+  background-size: 100% 2.5em;
+  line-height: 2.5em;
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.task-item span {
+  flex-grow: 1;
+}
+
+.delete-task-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.2s;
+}
+
+
+.delete-task-button:hover {
+  background-color: #ffebee; /* Vermelho claro no hover */
+}
+.delete-task-button svg {
+  width: 16px;
+  height: 16px;
+  fill: #c62828; /* Cor vermelha para o ícone */
+}
+.no-tasks-message {
+  color: var(--secondary-text);
+  text-align: center;
+  margin-top: 2rem;
+  line-height: 1.5em; /* Reseta a altura da linha */
+  background-image: none; /* Remove o fundo de caderno */
+}
